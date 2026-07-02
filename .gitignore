@@ -1,0 +1,10 @@
+*.o
+*.exe
+sort_main
+test_basic
+sort_profile
+*.gcda
+*.gcno
+*.gcov
+gmon.out
+.DS_Store
