@@ -1,30 +1,31 @@
-void swap(int *a, int *b) {
-    int t = *a;
-    *a = *b;
-    *b = t;
+void trocar(int *ptrA, int *ptrB) {
+    int auxiliar = *ptrA;
+    *ptrA = *ptrB;
+    *ptrB = auxiliar;
 }
 
-int partition(int v[], int low, int high) {
-    int pivot = v[high];
-    int i = (low - 1);
-    for (int j = low; j <= high - 1; j++) {
-        if (v[j] < pivot) {
-            i++;
-            swap(&v[i], &v[j]);
+int particionar(int vetor[], int limite_inf, int limite_sup) {
+    int pivo = vetor[limite_sup];
+    int menor_idx = (limite_inf - 1);
+    
+    for (int atual = limite_inf; atual < limite_sup; atual++) {
+        if (vetor[atual] <= pivo) {
+            menor_idx++;
+            trocar(&vetor[menor_idx], &vetor[atual]);
         }
     }
-    swap(&v[i + 1], &v[high]);
-    return (i + 1);
+    trocar(&vetor[menor_idx + 1], &vetor[limite_sup]);
+    return (menor_idx + 1);
 }
 
-void quickSortRecursive(int v[], int low, int high) {
-    if (low < high) {
-        int pi = partition(v, low, high);
-        quickSortRecursive(v, low, pi - 1);
-        quickSortRecursive(v, pi + 1, high);
+void quickSortRecursivo(int vetor[], int limite_inf, int limite_sup) {
+    if (limite_inf < limite_sup) {
+        int indice_pivo = particionar(vetor, limite_inf, limite_sup);
+        quickSortRecursivo(vetor, limite_inf, indice_pivo - 1);
+        quickSortRecursivo(vetor, indice_pivo + 1, limite_sup);
     }
 }
 
-void quickSort(int v[], int n) {
-    quickSortRecursive(v, 0, n - 1);
+void quickSort(int vetor[], int tamanho) {
+    quickSortRecursivo(vetor, 0, tamanho - 1);
 }

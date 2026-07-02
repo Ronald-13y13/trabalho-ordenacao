@@ -1,11 +1,12 @@
-void insertionSort(int v[], int n) {
-    for (int i = 1; i < n; i++) {
-        int key = v[i];
-        int j = i - 1;
-        while (j >= 0 && v[j] > key) {
-            v[j + 1] = v[j];
-            j = j - 1;
+void insertionSort(int vetor[], int tamanho) {
+    for (int i = 1; i < tamanho; i++) {
+        int elemento_chave = vetor[i];
+        int posicao_anterior = i - 1;
+        
+        while (posicao_anterior >= 0 && vetor[posicao_anterior] > elemento_chave) {
+            vetor[posicao_anterior + 1] = vetor[posicao_anterior];
+            posicao_anterior--;
         }
-        v[j + 1] = key;
+        vetor[posicao_anterior + 1] = elemento_chave;
     }
 }

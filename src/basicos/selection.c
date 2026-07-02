@@ -1,13 +1,17 @@
-void selectionSort(int v[], int n) {
-    for (int i = 0; i < n - 1; i++) {
-        int min_idx = i;
-        for (int j = i + 1; j < n; j++) {
-            if (v[j] < v[min_idx]) {
-                min_idx = j;
+void selectionSort(int vetor[], int tamanho) {
+    for (int atual = 0; atual < tamanho - 1; atual++) {
+        int indice_menor = atual;
+        
+        for (int proximo = atual + 1; proximo < tamanho; proximo++) {
+            if (vetor[proximo] < vetor[indice_menor]) {
+                indice_menor = proximo;
             }
         }
-        int tmp = v[min_idx];
-        v[min_idx] = v[i];
-        v[i] = tmp;
+        
+        if (indice_menor != atual) {
+            int aux = vetor[indice_menor];
+            vetor[indice_menor] = vetor[atual];
+            vetor[atual] = aux;
+        }
     }
 }
